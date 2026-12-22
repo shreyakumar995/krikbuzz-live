@@ -57,6 +57,12 @@ async function init() {
       created_at TIMESTAMPTZ DEFAULT now()
     );
   `);
+  const col = await pool.query(
+    `SELECT 1 FROM information_schema.columns WHERE table_name='balls' AND column_name='game'`);
+  if (!col.rows.length) {
+    await pool.query(`ALTER TABLE balls ADD COLUMN game INTEGER NOT NULL DEFAULT 1`);
+    await pool.query(`DELETE FROM balls`);
+  }
 
   await pool.query(
     `INSERT INTO matches (id, name) VALUES ('demo', 'Demo Match: India vs Australia')

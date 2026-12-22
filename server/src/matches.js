@@ -21,27 +21,30 @@ router.get('/:id/balls', async (req, res) => {
 });
 
 router.get('/:id/scoreboard', async (req, res) => {
-  try {
-    const r = await pool.query(
-      `SELECT innings,
-              SUM(runs + extra_runs) AS runs,
-              COUNT(*) FILTER (WHERE is_wicket) AS wickets,
-              COUNT(*) FILTER (WHERE is_legal) AS legal
-       FROM balls WHERE match_id=$1 GROUP BY innings ORDER BY innings`,
-      [req.params.id]);
-    const innings = r.rows.map((x) => {
-      const legal = Number(x.legal), runs = Number(x.runs);
-      return {
-        innings: x.innings,
-        runs,
-        wickets: Number(x.wickets),
-        overs: `${Math.floor(legal / 6)}.${legal % 6}`,
-        runRate: legal ? Number(((runs * 6) / legal).toFixed(2)) : 0,
-      };
-    });
-    res.json({ innings });
-  } catch (e) { console.error(e); res.status(500).json({ error: 'server error' }); }
-});
+    try {
+      const g = await pool.query(
+        'SELECT COALESCE(MAX(game), 1) AS g FROM balls WHERE match_id=$1', [req.params.id]);
+      const game = Number(g.rows[0].g);
+      const r = await pool.query(
+        `SELECT innings,
+                SUM(runs + extra_runs) AS runs,
+                COUNT(*) FILTER (WHERE is_wicket) AS wickets,
+                COUNT(*) FILTER (WHERE is_legal) AS legal
+         FROM balls WHERE match_id=$1 AND game=$2 GROUP BY innings ORDER BY innings`,
+        [req.params.id, game]);
+      const innings = r.rows.map((x) => {
+        const legal = Number(x.legal), runs = Number(x.runs);
+        return {
+          innings: x.innings,
+          runs,
+          wickets: Number(x.wickets),
+          overs: `${Math.floor(legal / 6)}.${legal % 6}`,
+          runRate: legal ? Number(((runs * 6) / legal).toFixed(2)) : 0,
+        };
+      });
+      res.json({ game, innings });
+    } catch (e) { console.error(e); res.status(500).json({ error: 'server error' }); }
+  });
 
 router.post('/:id/simulate', requireAuth, requireRole('admin'), async (req, res) => {
   const started = await startSimulator(req.params.id);
