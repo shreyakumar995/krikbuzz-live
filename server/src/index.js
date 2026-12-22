@@ -7,6 +7,7 @@ const { init } = require('./db');
 const { router: authRouter } = require('./auth');
 const { router: matchesRouter } = require('./matches');
 const { startSimulator } = require('./simulator');  
+const { attachHub } = require('./hub');
 
 const app = express();
 app.use(cors());
@@ -16,11 +17,13 @@ app.get('/api/health', (req, res) => res.json({ status: 'ok' }));
 app.use('/api/auth', authRouter);
 app.use('/api/matches', matchesRouter);
 const server = http.createServer(app);
+attachHub(server);
 const PORT = process.env.PORT || 3000;
 
 init()
   .then(() => {
     server.listen(PORT, () => console.log('listening on', PORT));
     startSimulator('demo');
+  
   })
   .catch((e) => { console.error('DB init failed', e); process.exit(1); });
