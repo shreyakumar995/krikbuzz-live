@@ -5,6 +5,7 @@ const counts = new Map();
 
 for (let i = 0; i < N; i++) {
   const ws = new WebSocket(URL);
+  ws.on('error', (e) => console.log('error:', e.message));
   ws.on('message', (d) => {
     const m = JSON.parse(d);
     if (m.type === 'ball') counts.set(m.seq, (counts.get(m.seq) || 0) + 1);

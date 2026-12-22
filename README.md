@@ -26,8 +26,8 @@ npm run dev
 | ID | Feature | Status |
 |----|---------|--------|
 | M1 | Auth and roles | Done |
-| M2 | Live feed and scoreboard | Not started |
-| M3 | Realtime and reconnect replay | Not started |
+| M2 | Live feed and scoreboard | Done |
+| M3 | Realtime and reconnect replay | Done |
 | M4 | Predictions and leaderboard | Not started |
 | M5 | Fan chat with rate limit and moderation | Not started |
 | M6 | AI commentary and Ask the match | Not started |
