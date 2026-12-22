@@ -28,7 +28,7 @@ npm run dev
 | M1 | Auth and roles | Done |
 | M2 | Live feed and scoreboard | Done |
 | M3 | Realtime and reconnect replay | Done |
-| M4 | Predictions and leaderboard | Not started |
+| M4 | Predictions and leaderboard | Done |overs are 0-indexed, and "3 points for the adjacent bucket" is how I read the rule.
 | M5 | Fan chat with rate limit and moderation | Not started |
 | M6 | AI commentary and Ask the match | Not started |
 | M7 | Product quality (UI, states, a11y) | Not started |

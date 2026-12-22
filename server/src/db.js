@@ -8,6 +8,14 @@ const pool = new Pool({
 });
 
 async function init() {
+    // M4 migration: rebuild predictions if it lacks the correct unique index
+    const ptab = await pool.query(
+      `SELECT 1 FROM information_schema.tables WHERE table_name='predictions'`);
+    const pidx = await pool.query(
+      `SELECT 1 FROM pg_indexes WHERE indexname='predictions_unique'`);
+    if (ptab.rows.length && !pidx.rows.length) {
+      await pool.query('DROP TABLE predictions CASCADE');
+    }
   await pool.query(`
     CREATE TABLE IF NOT EXISTS users (
       id SERIAL PRIMARY KEY,
@@ -42,12 +50,14 @@ async function init() {
       id SERIAL PRIMARY KEY,
       user_id INTEGER NOT NULL REFERENCES users(id),
       match_id TEXT NOT NULL REFERENCES matches(id),
+      game INTEGER NOT NULL,
       innings INTEGER NOT NULL,
       over INTEGER NOT NULL,
       bucket TEXT NOT NULL,
       points INTEGER,
       scored BOOLEAN NOT NULL DEFAULT false,
-      UNIQUE (user_id, match_id, innings, over)
+      created_at TIMESTAMPTZ DEFAULT now()
+      
     );
     CREATE TABLE IF NOT EXISTS chat (
       id SERIAL PRIMARY KEY,
@@ -57,6 +67,9 @@ async function init() {
       created_at TIMESTAMPTZ DEFAULT now()
     );
   `);
+  await pool.query(
+    `CREATE UNIQUE INDEX IF NOT EXISTS predictions_unique
+     ON predictions (user_id, match_id, game, innings, over)`);
   const col = await pool.query(
     `SELECT 1 FROM information_schema.columns WHERE table_name='balls' AND column_name='game'`);
   if (!col.rows.length) {

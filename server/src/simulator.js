@@ -107,10 +107,14 @@ async function bowlOne(matchId, st) {
   st.seq = ball.seq;
   if (legal) { st.legalInOver += 1; st.legalInInnings += 1; }
   if (ball.is_wicket) st.wickets += 1;
+  const overDone = (legal && st.legalInOver >= 6) || st.wickets >= 10 || st.legalInInnings >= OVERS * 6;
   advance(st);
 
   // 3) then announce
   bus.emit('ball', res.rows[0]);
+  if (overDone) {
+    bus.emit('over_complete', { matchId, game: ball.game, innings: ball.innings, over: ball.over });
+  }
 }
 
 const running = new Set();
@@ -131,4 +135,4 @@ async function startSimulator(matchId = 'demo') {
   return true;
 }
 
-module.exports = { startSimulator, bus };
+module.exports = { startSimulator, bus, OVERS };
