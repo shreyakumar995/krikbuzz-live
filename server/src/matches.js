@@ -11,15 +11,21 @@ router.get('/', async (req, res) => {
 });
 
 router.get('/:id/balls', async (req, res) => {
-  try {
-    const since = parseInt(req.query.since, 10);
-    const r = await pool.query(
-      'SELECT * FROM balls WHERE match_id=$1 AND seq > $2 ORDER BY seq ASC',
-      [req.params.id, Number.isNaN(since) ? 0 : since]);
-    res.json({ balls: r.rows });
-  } catch (e) { console.error(e); res.status(500).json({ error: 'server error' }); }
-});
-
+    try {
+      const since = parseInt(req.query.since, 10);
+      const limit = parseInt(req.query.limit, 10);
+      const s = Number.isNaN(since) ? 0 : since;
+      const r = limit > 0
+        ? await pool.query(
+            `SELECT * FROM (SELECT * FROM balls WHERE match_id=$1 AND seq > $2
+                            ORDER BY seq DESC LIMIT $3) t ORDER BY seq ASC`,
+            [req.params.id, s, Math.min(limit, 500)])
+        : await pool.query(
+            'SELECT * FROM balls WHERE match_id=$1 AND seq > $2 ORDER BY seq ASC',
+            [req.params.id, s]);
+      res.json({ balls: r.rows });
+    } catch (e) { console.error(e); res.status(500).json({ error: 'server error' }); }
+  });
 router.get('/:id/scoreboard', async (req, res) => {
     try {
       const g = await pool.query(

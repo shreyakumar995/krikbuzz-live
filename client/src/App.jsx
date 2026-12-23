@@ -1,0 +1,64 @@
+import { useMatchFeed } from './useMatchFeed';
+import './index.css';
+
+const STATUS = {
+  connecting: 'Connecting…',
+  live: 'Live',
+  reconnecting: 'Connection lost. Catching up…',
+  error: 'Could not load the match.',
+};
+
+function ballLabel(b) {
+  if (b.is_wicket) return 'W';
+  if (b.extra_type === 'wide') return 'Wd';
+  if (b.extra_type === 'noball') return 'Nb';
+  return String(b.runs);
+}
+
+export default function App() {
+  const { balls, status, scoreboard, commentaryFor, retry } = useMatchFeed('demo');
+  const innings = scoreboard?.innings ?? [];
+  const recent = [...balls].reverse();
+
+  return (
+    <main className="app">
+      <header>
+        <h1>Krikbuzz Live</h1>
+        <p className={`status ${status}`} role="status" aria-live="polite">
+          <span className="dot" aria-hidden="true" /> {STATUS[status]}
+          {status === 'error' && <button onClick={retry}>Retry</button>}
+        </p>
+      </header>
+
+      <section aria-label="Scoreboard" className="card">
+        <h2>Scoreboard</h2>
+        {!scoreboard && status !== 'error' && <p>Loading score…</p>}
+        {scoreboard && innings.length === 0 && <p>The match has not started yet.</p>}
+        {innings.map((i) => (
+          <p key={i.innings} className="score" aria-live="polite">
+            <strong>Innings {i.innings}</strong>: {i.runs}/{i.wickets}
+            <span> ({i.overs} ov, RR {i.runRate})</span>
+          </p>
+        ))}
+      </section>
+
+      <section aria-label="Ball by ball" className="card">
+        <h2>Ball by ball</h2>
+        {recent.length === 0 && status !== 'error' && <p>No balls yet. The next one is coming up.</p>}
+        <ol className="feed">
+          {recent.slice(0, 40).map((b) => (
+            <li key={b.seq}>
+              <span className={`ball r${b.is_wicket ? 'w' : b.runs}`} aria-label={`${b.runs} runs${b.is_wicket ? ', wicket' : ''}${b.extra_type ? ', ' + b.extra_type : ''}`}>
+                {ballLabel(b)}
+              </span>
+              <span className="text">
+                <small>Over {b.over + 1}.{b.ball_in_over}</small>
+                {commentaryFor(b) || `${b.bowler} to ${b.batter}`}
+              </span>
+            </li>
+          ))}
+        </ol>
+      </section>
+    </main>
+  );
+}
