@@ -8,3 +8,4 @@ I tested reconnect replay with a gap/order checker and a 50-client fan-out test,
 |Day 3: Claude generated the predictions module; I tested locking, duplicates and scoring by hand.
 Claude generated chat, rate limit and moderation; I tested the 422, 429, and WebSocket delivery with a script.
 Claude designed the intent-then-SQL approach and generated commentary and ask; I tested grounding with an independent calculation and a prompt-injection attempt.
+|Day 4: (24 Dec) | Claude, Cursor | Generated the React client: live feed hook, auth, predictions panel and leaderboard components, heartbeat and stale-connection detection | Created the Vite app, fixed the Render build and Node version, tested login persistence, prediction locking, scoring and offline recovery in the browser |
