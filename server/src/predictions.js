@@ -120,5 +120,19 @@ async function scorePending() {
          AND b.over=p.over AND b.is_legal) >= 6`);
   for (const x of r.rows) await scoreOver(x.match_id, x.game, x.innings, x.over);
 }
+router.get('/:id/predictions/mine', requireAuth, async (req, res) => {
+    try {
+      const g = await pool.query(
+        'SELECT COALESCE(MAX(game), 1) AS g FROM balls WHERE match_id=$1', [req.params.id]);
+      const r = await pool.query(
+        `SELECT innings, over, bucket, points, scored FROM predictions
+         WHERE user_id=$1 AND match_id=$2 AND game=$3 ORDER BY innings, over`,
+        [req.user.id, req.params.id, Number(g.rows[0].g)]);
+      res.json({ predictions: r.rows });
+    } catch (e) {
+      console.error(e);
+      res.status(500).json({ error: 'server error' });
+    }
+  });
 
 module.exports = { router, scorePending, pointsFor, bucketOf };

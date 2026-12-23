@@ -1,4 +1,8 @@
 import { useMatchFeed } from './useMatchFeed';
+import { useAuth } from './useAuth';
+import AuthPanel from './AuthPanel';
+import PredictPanel from './PredictPanel';
+import Leaderboard from './Leaderboard';
 import './index.css';
 
 const STATUS = {
@@ -16,6 +20,7 @@ function ballLabel(b) {
 }
 
 export default function App() {
+  const auth = useAuth();
   const { balls, status, scoreboard, commentaryFor, retry } = useMatchFeed('demo');
   const innings = scoreboard?.innings ?? [];
   const recent = [...balls].reverse();
@@ -29,6 +34,8 @@ export default function App() {
           {status === 'error' && <button onClick={retry}>Retry</button>}
         </p>
       </header>
+
+      <AuthPanel auth={auth} />
 
       <section aria-label="Scoreboard" className="card">
         <h2>Scoreboard</h2>
@@ -59,6 +66,9 @@ export default function App() {
           ))}
         </ol>
       </section>
+
+      <PredictPanel auth={auth} balls={balls} />
+      <Leaderboard me={auth.user} />
     </main>
   );
 }

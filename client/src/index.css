@@ -22,3 +22,15 @@ button:focus-visible, input:focus-visible { outline: 3px solid #3b82f6; outline-
 .ball.rw { background: #e5484d; color: #fff; }
 .text { display: flex; flex-direction: column; }
 .text small { opacity: .7; }
+label { display: block; margin: 8px 0; }
+input { display: block; width: 100%; min-height: 44px; padding: 0 10px; font: inherit; border-radius: 8px; border: 1px solid #8886; background: transparent; color: inherit; }
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: space-between; }
+.row button { flex: 1; }
+.error { color: #e5484d; min-height: 1.2em; margin: 4px 0; }
+button.link { border: 0; text-decoration: underline; min-height: 44px; }
+button.chosen { background: #3b82f6; color: #fff; }
+button:disabled { opacity: .5; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 6px 4px; border-top: 1px solid #8882; }
+tr.me { font-weight: 700; }
+.plain { list-style: none; padding: 0; margin: 8px 0 0; font-size: .9rem; }

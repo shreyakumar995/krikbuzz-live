@@ -70,6 +70,11 @@ function attachHub(server) {
       else sendBall(ws, ball, serialized);
     }
   });
+    // app-level heartbeat so clients can detect a dead connection
+    setInterval(() => {
+        const hb = JSON.stringify({ type: 'hb' });
+        for (const ws of wss.clients) if (ws.readyState === 1) ws.send(hb);
+      }, 5000);
 
   // keep connections alive through proxies, drop dead ones
   setInterval(() => {
