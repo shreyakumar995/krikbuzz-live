@@ -80,5 +80,13 @@ function attachHub(server) {
     }
   }, 30000);
 }
+function broadcast(matchId, payload) {
+    const room = rooms.get(matchId);
+    if (!room) return;
+    const s = JSON.stringify(payload);
+    for (const ws of room) if (ws.readyState === 1) ws.send(s);
+  }
+  
+  
 
-module.exports = { attachHub };
+module.exports = { attachHub,broadcast };

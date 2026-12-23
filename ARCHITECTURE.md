@@ -7,4 +7,4 @@
 (to come)
 
 ## Trade-offs
-(to come)
+keyword check first for speed and cost, then the LLM; fails open on LLM outage.
