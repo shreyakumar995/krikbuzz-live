@@ -1,10 +1,11 @@
 const GROQ_URL = 'https://api.groq.com/openai/v1/chat/completions';
 const MODEL = process.env.GROQ_MODEL || 'llama-3.1-8b-instant';
 
-async function groqChat(messages, { json = false, maxTokens = 100, timeoutMs = 3000 } = {}) {
+async function groqChat(messages, { json = false, maxTokens = 100, timeoutMs = 3000, temperature = 0 } = {}) {
   if (!process.env.GROQ_API_KEY) throw new Error('GROQ_API_KEY not set');
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+
   try {
     const res = await fetch(GROQ_URL, {
       method: 'POST',
@@ -16,7 +17,7 @@ async function groqChat(messages, { json = false, maxTokens = 100, timeoutMs = 3
       body: JSON.stringify({
         model: MODEL,
         messages,
-        temperature: 0,
+        temperature,
         max_tokens: maxTokens,
         ...(json ? { response_format: { type: 'json_object' } } : {}),
       }),

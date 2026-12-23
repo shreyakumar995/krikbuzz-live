@@ -1,4 +1,5 @@
 require('dotenv').config();
+require('./commentary');
 
 const express = require('express');
 const http = require('http');
@@ -10,6 +11,7 @@ const { startSimulator } = require('./simulator');
 const { attachHub } = require('./hub');
 const { router: predictionsRouter, scorePending } = require('./predictions');
 const { router: chatRouter } = require('./chat');
+const { router: askRouter } = require('./ask');
 const app = express();
 app.use(cors());
 app.use(express.json());
@@ -19,6 +21,7 @@ app.use('/api/auth', authRouter);
 app.use('/api/matches', matchesRouter);
 app.use('/api/matches', predictionsRouter);
 app.use('/api/matches', chatRouter);
+app.use('/api/matches', askRouter);
 const server = http.createServer(app);
 attachHub(server);
 const PORT = process.env.PORT || 3000;

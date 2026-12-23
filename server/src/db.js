@@ -5,6 +5,15 @@ const bcrypt = require('bcryptjs');
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
   ssl: { rejectUnauthorized: false },
+  keepAlive: true,
+  idleTimeoutMillis: 30000,
+  connectionTimeoutMillis: 10000,
+});
+
+// Neon (and other hosted Postgres) can drop idle clients. Without this
+// listener, pg-pool emits an unhandled 'error' and the process crashes.
+pool.on('error', (err) => {
+  console.error('postgres pool error', err.message);
 });
 
 async function init() {

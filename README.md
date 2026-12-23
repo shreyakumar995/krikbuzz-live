@@ -30,7 +30,7 @@ npm run dev
 | M3 | Realtime and reconnect replay | Done |
 | M4 | Predictions and leaderboard | Done |overs are 0-indexed, and "3 points for the adjacent bucket" is how I read the rule.
 | M5 | Fan chat with rate limit and moderation | Done |
-| M6 | AI commentary and Ask the match | Not started |
+| M6 | AI commentary and Ask the match | Done |wickets are credited to the bowler (run-outs aren't modelled), batter runs exclude extras, answers cover the current game unless an innings is mentioned.
 | M7 | Product quality (UI, states, a11y) | Not started |
 | G1 | Redis pub/sub, 2 instances | Not started |
 | G2 | AI innings summary | Not started |
