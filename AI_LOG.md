@@ -11,3 +11,4 @@
 
 |Day 4: (24 Dec)|Claude, Cursor | Generated the chat panel and Ask-the-match panel components, and the AI-check and chat-check test scripts | Wired the panels into App.jsx, tested realtime chat across two browser windows, the 429 rate limit, the 422 moderation block and chat history after refresh, and checked that Ask the match refuses questions it cannot answer from the data |
 |Day 5: (25 Dec)|Claude suggested the error boundary and aria fixes|I ran Lighthouse and the keyboard-only test and fixed contrast issues.
+|Day 5: (25 Dec)|Claude wrote the unit and contract tests and found the false-positive bug in the moderation squash check| I ran them locally and on the live link|

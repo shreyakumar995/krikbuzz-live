@@ -3,17 +3,7 @@ const { pool } = require('./db');
 const { requireAuth } = require('./auth');
 const { bus, OVERS } = require('./simulator');
 
-const BUCKETS = ['0-5', '6-10', '11+'];
-
-function bucketOf(runs) {
-  return runs <= 5 ? '0-5' : runs <= 10 ? '6-10' : '11+';
-}
-
-// 10 for the right bucket, 3 for a neighbouring bucket, else 0
-function pointsFor(predicted, actual) {
-  const d = Math.abs(BUCKETS.indexOf(predicted) - BUCKETS.indexOf(actual));
-  return d === 0 ? 10 : d === 1 ? 3 : 0;
-}
+const { BUCKETS, bucketOf, pointsFor } = require('./logic');
 
 const toInt = (v) =>
   (typeof v === 'number' || (typeof v === 'string' && v.trim() !== '')) && Number.isInteger(Number(v))

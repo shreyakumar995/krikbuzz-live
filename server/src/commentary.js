@@ -2,6 +2,7 @@ const { bus } = require('./simulator');
 const { pool } = require('./db');
 const { groqChat } = require('./ai');
 const { broadcast } = require('./hub');
+const { numbersOk } = require('./logic');
 
 let inflight = 0;
 const MAX_INFLIGHT = 3;   // if Groq is slow, skip the LLM instead of piling up
@@ -18,10 +19,7 @@ function template(b) {
 }
 
 // reject LLM lines that contain digits not present in the ball data
-function numbersOk(text, b) {
-  const allowed = new Set([b.runs, b.over + 1, b.ball_in_over, b.extra_runs].map(String));
-  return (text.match(/\d+/g) || []).every((n) => allowed.has(n));
-}
+
 
 const SYSTEM = `You write ONE line of live cricket commentary, maximum 18 words.
 Use ONLY the facts in the JSON. Do not mention scores, totals, averages, records, history, or any player not in the JSON.

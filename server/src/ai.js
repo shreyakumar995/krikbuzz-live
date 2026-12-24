@@ -43,10 +43,17 @@ function normalize(t) {
     .replace(/[^a-z\s]/g, '').replace(/(.)\1{2,}/g, '$1$1');
 }
 
+function spacedOut(n) {
+  const runs = n.match(/\b(?:[a-z]\s+){2,}[a-z]\b/g) || [];
+  return runs.map((r) => r.replace(/\s+/g, ''));
+}
+
 function blocklistHit(text) {
   const n = normalize(text);
-  const squashed = n.replace(/\s+/g, '');
-  return BLOCKLIST.some((w) => n.includes(w) || squashed.includes(w));
+  const joined = spacedOut(n);
+  return BLOCKLIST.some(
+    (w) => new RegExp(`\\b${w}`).test(n) || joined.some((j) => j.includes(w))
+  );
 }
 
 const MOD_SYSTEM = `You are a strict but fair content moderator for a live cricket fan chat.
