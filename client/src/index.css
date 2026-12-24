@@ -42,3 +42,8 @@ tr.me { font-weight: 700; }
 .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
 .chip { min-height: 44px; font-size: .85rem; border-radius: 20px; }
 .answer { font-weight: 600; margin: 10px 0 0; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 8px; top: 8px; background: Canvas; padding: 8px 12px; z-index: 10; border-radius: 6px; }
+a:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid #3b82f6; outline-offset: 2px; }
+img, table { max-width: 100%; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

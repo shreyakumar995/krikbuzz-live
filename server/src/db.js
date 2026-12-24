@@ -5,6 +5,7 @@ const bcrypt = require('bcryptjs');
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
   ssl: { rejectUnauthorized: false },
+  max: 10,
   keepAlive: true,
   idleTimeoutMillis: 30000,
   connectionTimeoutMillis: 10000,
@@ -12,9 +13,7 @@ const pool = new Pool({
 
 // Neon (and other hosted Postgres) can drop idle clients. Without this
 // listener, pg-pool emits an unhandled 'error' and the process crashes.
-pool.on('error', (err) => {
-  console.error('postgres pool error', err.message);
-});
+pool.on('error', (e) => console.error('postgres pool error', e.message));
 
 async function init() {
     // M4 migration: rebuild predictions if it lacks the correct unique index

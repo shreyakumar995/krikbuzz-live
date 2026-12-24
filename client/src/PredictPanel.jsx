@@ -38,7 +38,7 @@ export default function PredictPanel({ auth, balls }) {
   const history = [...mine].reverse().slice(0, 5);
 
   return (
-    <section aria-label="Predictions" className="card">
+    <section aria-label="Predictions" className="card" id="predict">
       <h2>Predict the next over</h2>
       {!auth.user && <p>Log in to make predictions.</p>}
       {auth.user && !last && <p>Waiting for the match to start…</p>}

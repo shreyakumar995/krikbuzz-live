@@ -118,6 +118,17 @@ async function bowlOne(matchId, st) {
 }
 
 const running = new Set();
+// after a failed tick, trust the database, not our memory
+async function resync(matchId, st) {
+  const prevSeq = st.seq;
+  const fresh = await loadState(matchId);
+  const missed = await pool.query(
+    'SELECT * FROM balls WHERE match_id=$1 AND seq > $2 ORDER BY seq ASC',
+    [matchId, prevSeq]);
+  Object.assign(st, fresh);
+  // balls that were saved but never announced: announce them now
+  for (const b of missed.rows) bus.emit('ball', b);
+}
 
 async function startSimulator(matchId = 'demo') {
   if (running.has(matchId)) return false;
@@ -128,7 +139,11 @@ async function startSimulator(matchId = 'demo') {
     try {
       if (st.finished) await startNewGame(matchId, st);
       await bowlOne(matchId, st);
-    } catch (e) { console.error('simulator error', e.message); }
+    } catch (e) {
+      console.error('simulator error', e.message);
+      try { await resync(matchId, st); }
+      catch (e2) { console.error('resync failed', e2.message); }
+    }
     setTimeout(tick, INTERVAL);
   };
   tick();

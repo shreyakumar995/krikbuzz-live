@@ -23,7 +23,7 @@ function ballLabel(b) {
 
 export default function App() {
   const auth = useAuth();
-  const { balls, status, scoreboard,chat, commentaryFor, retry } = useMatchFeed('demo');
+  const { balls, status, scoreboard,sbError,chat, commentaryFor, retry } = useMatchFeed('demo');
   const innings = scoreboard?.innings ?? [];
   const recent = [...balls].reverse();
 
@@ -31,9 +31,14 @@ export default function App() {
     <main className="app">
       <header>
         <h1>Krikbuzz Live</h1>
+        
         <p className={`status ${status}`} role="status" aria-live="polite">
           <span className="dot" aria-hidden="true" /> {STATUS[status]}
           {status === 'error' && <button onClick={retry}>Retry</button>}
+          <a href="#predict" className="skip">Skip to predictions</a>
+      <p className="sr" role="status" aria-live="polite">
+        {recent[0] ? `Over ${recent[0].over + 1}.${recent[0].ball_in_over}: ${commentaryFor(recent[0]) || recent[0].batter}` : ''}
+      </p>
         </p>
       </header>
 
@@ -41,10 +46,12 @@ export default function App() {
 
       <section aria-label="Scoreboard" className="card">
         <h2>Scoreboard</h2>
-        {!scoreboard && status !== 'error' && <p>Loading score…</p>}
+        
+        {!scoreboard && !sbError && status !== 'error' && <p>Loading score…</p>}
+        {sbError && !scoreboard && <p role="alert">Could not load the score. It will retry with the next ball.</p>}
         {scoreboard && innings.length === 0 && <p>The match has not started yet.</p>}
         {innings.map((i) => (
-          <p key={i.innings} className="score" aria-live="polite">
+          <p key={i.innings} className="score">
             <strong>Innings {i.innings}</strong>: {i.runs}/{i.wickets}
             <span> ({i.overs} ov, RR {i.runRate})</span>
           </p>

@@ -7,8 +7,10 @@ export function useMatchFeed(matchId = 'demo') {
   const [commentary, setCommentary] = useState({});    // seq -> text
   const [chat, setChat] = useState([]);
   const [scoreboard, setScoreboard] = useState(null);
+  const [sbError, setSbError] = useState(false);
   const [status, setStatus] = useState('connecting');  // connecting | live | reconnecting | error
-
+  
+  
   const lastSeq = useRef(0);       // the ONLY thing replay needs
   const lastMsg = useRef(Date.now());
   const ws = useRef(null);
@@ -22,8 +24,15 @@ export function useMatchFeed(matchId = 'demo') {
     sbBusy.current = true;
     try {
       const r = await fetch(`/api/matches/${matchId}/scoreboard`);
-      if (r.ok) setScoreboard(await r.json());
-    } catch { /* keep the old scoreboard */ }
+      if (r.ok) {
+        setScoreboard(await r.json());
+        setSbError(false);
+      } else {
+        setSbError(true);
+      }
+    } catch {
+      setSbError(true);
+    }
     sbBusy.current = false;
   }, [matchId]);
 
@@ -126,5 +135,5 @@ export function useMatchFeed(matchId = 'demo') {
   }, [start, connect, drop]);
 
   const commentaryFor = (b) => commentary[b.seq] ?? b.commentary ?? '';
-  return { balls, status, scoreboard, chat, commentaryFor, retry: start };
+  return { balls, status, scoreboard, sbError, chat, commentaryFor, retry: start };
 }
