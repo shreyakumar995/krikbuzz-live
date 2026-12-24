@@ -34,3 +34,11 @@ table { width: 100%; border-collapse: collapse; }
 th, td { text-align: left; padding: 6px 4px; border-top: 1px solid #8882; }
 tr.me { font-weight: 700; }
 .plain { list-style: none; padding: 0; margin: 8px 0 0; font-size: .9rem; }
+.grow { flex: 1; margin: 0; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.chatlist { max-height: 220px; overflow-y: auto; border: 1px solid #8883; border-radius: 8px; padding: 4px 10px; margin-bottom: 10px; }
+.chatlist p { margin: 6px 0; overflow-wrap: anywhere; }
+.chatlist .mine strong { color: #3b82f6; }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.chip { min-height: 44px; font-size: .85rem; border-radius: 20px; }
+.answer { font-weight: 600; margin: 10px 0 0; }

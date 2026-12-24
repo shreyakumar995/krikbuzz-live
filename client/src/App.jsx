@@ -3,6 +3,8 @@ import { useAuth } from './useAuth';
 import AuthPanel from './AuthPanel';
 import PredictPanel from './PredictPanel';
 import Leaderboard from './Leaderboard';
+import AskPanel from './AskPanel';
+import ChatPanel from './ChatPanel';
 import './index.css';
 
 const STATUS = {
@@ -21,7 +23,7 @@ function ballLabel(b) {
 
 export default function App() {
   const auth = useAuth();
-  const { balls, status, scoreboard, commentaryFor, retry } = useMatchFeed('demo');
+  const { balls, status, scoreboard,chat, commentaryFor, retry } = useMatchFeed('demo');
   const innings = scoreboard?.innings ?? [];
   const recent = [...balls].reverse();
 
@@ -68,6 +70,8 @@ export default function App() {
       </section>
 
       <PredictPanel auth={auth} balls={balls} />
+      <AskPanel />
+      <ChatPanel auth={auth} chat={chat} />
       <Leaderboard me={auth.user} />
     </main>
   );
