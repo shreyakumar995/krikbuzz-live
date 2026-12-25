@@ -16,33 +16,57 @@ export function StadiumNight({ className }) {
           <stop offset="100%" stopColor="#131313" stopOpacity="0.72" />
         </linearGradient>
       </defs>
-      <rect width="640" height="128" fill="#102018" />
-      <ellipse cx="48" cy="0" rx="150" ry="78" fill="url(#floodL)" />
-      <ellipse cx="592" cy="0" rx="150" ry="78" fill="url(#floodR)" />
-      <g fill="#3A433C">
-        <rect x="28" y="16" width="5" height="46" />
-        <rect x="607" y="16" width="5" height="46" />
-        <rect x="18" y="12" width="26" height="7" rx="1" />
-        <rect x="596" y="12" width="26" height="7" rx="1" />
-      </g>
-      <g fill="#F2E7B0" fillOpacity="0.85">
-        <circle cx="24" cy="15.5" r="1.5" />
-        <circle cx="31" cy="15.5" r="1.5" />
-        <circle cx="38" cy="15.5" r="1.5" />
-        <circle cx="602" cy="15.5" r="1.5" />
-        <circle cx="609" cy="15.5" r="1.5" />
-        <circle cx="616" cy="15.5" r="1.5" />
-      </g>
-      <g fill="#4A564C">
-        {Array.from({ length: 36 }, (_, i) => (
-          <circle key={i} cx={16 + i * 17.5} cy={54 + (i % 4)} r="2.2" />
+      <rect width="640" height="128" fill="#0E1A14" />
+      <path d="M0 40 Q320 18 640 40 V70 Q320 50 0 70Z" fill="#1A211C" />
+      <path d="M0 58 Q320 38 640 58 V84 Q320 66 0 84Z" fill="#161D18" />
+      <path d="M0 40 Q320 18 640 40M0 58 Q320 38 640 58M0 70 Q320 50 0 70" fill="none" stroke="#2E3A31" strokeWidth="0.8" />
+      <g fill="#56635A">
+        {Array.from({ length: 44 }, (_, i) => (
+          <circle key={`a${i}`} cx={8 + i * 14.4} cy={44 - Math.sin((i / 43) * Math.PI) * 18 + (i % 3)} r="1.8" />
         ))}
       </g>
-      <ellipse cx="320" cy="128" rx="286" ry="42" fill="#163524" fillOpacity="0.7" />
-      <ellipse cx="320" cy="128" rx="248" ry="32" fill="#1B4330" fillOpacity="0.55" />
-      <ellipse cx="320" cy="128" rx="198" ry="24" fill="none" stroke="#218C52" strokeOpacity="0.38" />
-      <rect x="300" y="108" width="40" height="22" rx="1" fill="#C4B08A" fillOpacity="0.28" />
-      <path d="M300 114h40M300 124h40" stroke="#F2F2F2" strokeOpacity="0.18" />
+      <g fill="#46524A">
+        {Array.from({ length: 48 }, (_, i) => (
+          <circle key={`b${i}`} cx={6 + i * 13.2} cy={63 - Math.sin((i / 47) * Math.PI) * 16 + (i % 2)} r="1.7" />
+        ))}
+      </g>
+      <g fill="#E5B94F" fillOpacity="0.35">
+        {[66, 148, 232, 318, 404, 488, 570].map((x) => (
+          <circle key={x} cx={x} cy={80 - Math.sin((x / 640) * Math.PI) * 14} r="1.2" />
+        ))}
+      </g>
+      <ellipse cx="320" cy="132" rx="300" ry="44" fill="#1A4A2F" />
+      <ellipse cx="320" cy="132" rx="270" ry="36" fill="#21593A" />
+      <ellipse cx="320" cy="132" rx="290" ry="40" fill="none" stroke="#F2F2F2" strokeOpacity="0.22" strokeDasharray="3 4" />
+      <ellipse cx="320" cy="132" rx="150" ry="22" fill="none" stroke="#F2F2F2" strokeOpacity="0.14" />
+      <rect x="306" y="112" width="28" height="20" rx="1" fill="#B89C6E" fillOpacity="0.55" />
+      <path d="M306 117h28M306 127h28" stroke="#F2F2F2" strokeOpacity="0.35" />
+      <polygon points="210,18 150,128 300,128" fill="url(#floodL)" opacity="0.35" />
+      <polygon points="610,20 510,128 640,128" fill="url(#floodR)" opacity="0.5" />
+      <ellipse cx="210" cy="8" rx="150" ry="70" fill="url(#floodL)" />
+      <ellipse cx="610" cy="10" rx="160" ry="80" fill="url(#floodR)" />
+      <g className="tower-inner">
+        <rect x="208" y="14" width="3" height="26" fill="#3A433C" />
+        <rect x="198" y="5" width="23" height="9" rx="1" fill="#3A433C" />
+        {[202, 208, 214].map((x) => (
+          <g key={x} fill="#FFF4CF">
+            <circle cx={x} cy="8" r="1.5" />
+            <circle cx={x} cy="11.5" r="1.5" />
+          </g>
+        ))}
+      </g>
+      <g fill="#3A433C">
+        <rect x="608" y="16" width="4" height="40" />
+        <rect x="596" y="8" width="28" height="10" rx="1" />
+      </g>
+      <g fill="#FFF4CF">
+        {[600, 606, 612, 618].map((x) => (
+          <g key={x}>
+            <circle cx={x} cy="11" r="1.6" />
+            <circle cx={x} cy="15" r="1.6" />
+          </g>
+        ))}
+      </g>
       <rect width="640" height="128" fill="url(#nightFade)" />
     </svg>
   );
@@ -52,12 +76,20 @@ export function PitchLane({ event }) {
   return (
     <div className={`pitch-lane evt-${event}`} aria-hidden="true">
       <svg viewBox="0 0 640 48" preserveAspectRatio="none" focusable="false">
-        <rect width="640" height="48" fill="#1B4330" />
-        <rect y="6" width="640" height="36" fill="#246B42" />
-        <rect x="22" y="13" width="596" height="22" rx="2" fill="#C4B08A" />
-        <path d="M54 13v22M586 13v22" stroke="#F4F1EA" strokeWidth="1.7" />
-        <path d="M46 19v10M50 19v10M54 19v10M586 19v10M590 19v10M594 19v10" stroke="#EDE6D6" strokeWidth="1.15" />
-        <path d="M62 24h18M560 24h18" stroke="#F4F1EA" strokeOpacity="0.55" />
+        <rect width="640" height="48" fill="#1E5536" />
+        {Array.from({ length: 16 }, (_, i) => (
+          <rect key={i} x={i * 40} width="20" height="48" fill="#24633F" />
+        ))}
+        <path d="M0 3h640M0 45h640" stroke="#F2F2F2" strokeOpacity="0.18" strokeDasharray="4 5" />
+        <rect x="22" y="12" width="596" height="24" rx="2" fill="#B89A6A" />
+        <rect x="22" y="12" width="596" height="24" rx="2" fill="#D2BC90" fillOpacity="0.45" />
+        <path d="M22 16h596M22 32h596" stroke="#8E7550" strokeOpacity="0.25" />
+        <path d="M54 9v30M586 9v30" stroke="#F4F1EA" strokeWidth="1.7" />
+        <path d="M34 9v30M606 9v30" stroke="#F4F1EA" strokeOpacity="0.8" strokeWidth="1.2" />
+        <path d="M34 12h20M34 36h20M586 12h20M586 36h20" stroke="#F4F1EA" strokeOpacity="0.8" strokeWidth="1.2" />
+        <path d="M44 19v10M47 19v10M50 19v10M590 19v10M593 19v10M596 19v10" stroke="#F7F1E2" strokeWidth="1.3" />
+        <path d="M43 18.5h8M589 18.5h8" stroke="#F7F1E2" strokeWidth="1" />
+        <circle cx="320" cy="24" r="1.4" fill="#F4F1EA" fillOpacity="0.5" />
       </svg>
       <span className="bowl-trail" />
       <span className="bowl-ball" />
@@ -95,5 +127,5 @@ export function EmptyPitch({ className }) {
 }
 
 export function TeamMark({ code }) {
-  return <span className="team-mark" aria-hidden="true">{code}</span>;
+  return <span className="team-mark" data-team={code} aria-hidden="true">{code}</span>;
 }
