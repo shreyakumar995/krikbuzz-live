@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { api } from './api';
+import { CricketBat, EmptyPitch } from './CricketMarks';
 
 const BUCKETS = ['0-5', '6-10', '11+'];
 const OVERS = 10;   // must match OVERS_PER_INNINGS on the server
@@ -41,8 +42,18 @@ export default function PredictPanel({ auth, balls }) {
     <section aria-label="Predictions" className="card" id="predict">
       <h2>Predict the next over</h2>
       {!auth.user && <p>Log in to make predictions.</p>}
-      {auth.user && !last && <p>Waiting for the match to start…</p>}
-      {auth.user && last && !target && <p>Predictions reopen when the next innings starts.</p>}
+      {auth.user && !last && (
+        <p className="empty-state">
+          <EmptyPitch className="mark-pitch" />
+          <span>Waiting for the match to start…</span>
+        </p>
+      )}
+      {auth.user && last && !target && (
+        <p className="empty-state">
+          <CricketBat className="mark-bat" />
+          <span>Predictions reopen when the next innings starts.</span>
+        </p>
+      )}
       {auth.user && target && (
         <>
           <p className="predict-q">How many runs in over {target.over + 1}?</p>

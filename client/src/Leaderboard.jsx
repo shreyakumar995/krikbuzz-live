@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { api } from './api';
+import { CricketBat } from './CricketMarks';
 
 export default function Leaderboard({ me }) {
   const [rows, setRows] = useState(null);
@@ -22,7 +23,12 @@ export default function Leaderboard({ me }) {
       <h2>Leaderboard</h2>
       {error && <p role="alert">Could not load the leaderboard. Retrying…</p>}
       {!rows && !error && <p>Loading…</p>}
-      {rows && rows.length === 0 && <p>No scored predictions yet. Be the first!</p>}
+      {rows && rows.length === 0 && (
+        <p className="empty-state">
+          <CricketBat className="mark-bat" />
+          <span>No scored predictions yet. Be the first!</span>
+        </p>
+      )}
       {rows && rows.length > 0 && (
         <table className="board">
           <thead><tr><th>#</th><th>Fan</th><th>Points</th></tr></thead>

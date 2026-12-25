@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { api } from './api';
+import { CricketBall } from './CricketMarks';
 
 export default function ChatPanel({ auth, chat }) {
   const [text, setText] = useState('');
@@ -31,7 +32,12 @@ export default function ChatPanel({ auth, chat }) {
     <section aria-label="Fan chat" className="card" id="chat">
       <h2>Fan chat</h2>
       <div ref={listRef} className="chatlist" role="log" aria-live="polite" aria-label="Chat messages" tabIndex={0}>
-        {chat.length === 0 && <p>No messages yet. Say something!</p>}
+        {chat.length === 0 && (
+          <p className="empty-state">
+            <CricketBall className="mark-ball" />
+            <span>No messages yet. Say something!</span>
+          </p>
+        )}
         {chat.map((m) => (
           <p key={m.id} className={m.userId === auth.user?.id ? 'mine' : ''}>
             <strong>{m.name}</strong> {m.text}

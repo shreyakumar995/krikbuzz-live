@@ -7,6 +7,7 @@ import Leaderboard from './Leaderboard';
 import AskPanel from './AskPanel';
 import ChatPanel from './ChatPanel';
 import SummaryPanel from './SummaryPanel';
+import { CricketBall, EmptyPitch, StadiumSilhouette, TeamMark } from './CricketMarks';
 import './index.css';
 
 const STATUS = {
@@ -37,6 +38,7 @@ export default function App() {
   const auth = useAuth();
   const { balls, status, scoreboard,sbError,chat, commentaryFor, retry } = useMatchFeed('demo');
   const innings = scoreboard?.innings ?? [];
+  const current = innings.length ? innings[innings.length - 1] : null;
   const recent = [...balls].reverse();
   const [section, setSection] = useState(() =>
     (typeof location !== 'undefined' && location.hash.slice(1)) || 'scoreboard');
@@ -51,6 +53,7 @@ export default function App() {
     <div className="shell">
       <a href="#predict" className="skip">Skip to predictions</a>
       <header className="topbar">
+        <StadiumSilhouette className="stadium-skyline" />
         <div className="topbar-inner">
           <h1>Krikbuzz Live</h1>
           <p className={`status ${status}`} role="status" aria-live="polite">
@@ -78,30 +81,60 @@ export default function App() {
             <div className="match-strip" aria-label="Live matches">
               <article className="match-card">
                 <div className="match-card-top">
-                  <span className="match-name">Demo Match: India vs Australia</span>
+                  <span className="match-name">Demo Match</span>
                   {status === 'live' && <span className="live-tag">Live</span>}
                 </div>
-                {innings.length > 0 ? (
-                  <p className="match-card-score">
-                    {innings[innings.length - 1].runs}/{innings[innings.length - 1].wickets}
-                    <span> ({innings[innings.length - 1].overs} ov)</span>
+                <div className="match-card-teams">
+                  <span><TeamMark code="IND" /> India</span>
+                  <span className="vs">vs</span>
+                  <span>Australia <TeamMark code="AUS" /></span>
+                </div>
+                {current ? (
+                  <p className="match-card-score" key={`${current.innings}-${current.runs}-${current.wickets}-${current.overs}`}>
+                    {current.runs}/{current.wickets}
+                    <span> ({current.overs} ov)</span>
                   </p>
                 ) : (
-                  <p className="match-card-score muted">Score pending</p>
+                  <p className="match-card-score muted empty-inline">
+                    <CricketBall className="mark-ball" />
+                    Score pending
+                  </p>
                 )}
               </article>
             </div>
 
-            <section aria-label="Scoreboard" className="card match-detail" id="scoreboard">
+            <section aria-label="Scoreboard" className="card match-detail pitch-panel" id="scoreboard">
+              <StadiumSilhouette className="stadium-board-art" />
               <h2>Scoreboard</h2>
+              <p className="match-detail-kicker">Demo Match</p>
               <div className="match-detail-head">
-                <p className="match-detail-name">Demo Match: India vs Australia</p>
+                <p className="match-detail-name">
+                  <TeamMark code="IND" />
+                  India
+                  <span className="vs">vs</span>
+                  Australia
+                  <TeamMark code="AUS" />
+                </p>
                 {status === 'live' && <span className="live-tag">Live</span>}
               </div>
 
               {!scoreboard && !sbError && status !== 'error' && <p>Loading score…</p>}
               {sbError && !scoreboard && <p role="alert">Could not load the score. It will retry with the next ball.</p>}
-              {scoreboard && innings.length === 0 && <p>The match has not started yet.</p>}
+              {scoreboard && innings.length === 0 && (
+                <p className="empty-state">
+                  <EmptyPitch className="mark-pitch" />
+                  <span>The match has not started yet.</span>
+                </p>
+              )}
+              {current && (
+                <div className="stadium-board">
+                  <p className="stadium-kicker">Innings {current.innings}</p>
+                  <p className="stadium-score" key={`${current.innings}-${current.runs}-${current.wickets}`}>
+                    {current.runs}<span>/{current.wickets}</span>
+                  </p>
+                  <p className="stadium-meta">{current.overs} ov · RR {current.runRate}</p>
+                </div>
+              )}
               {innings.length > 0 && (
                 <div className="table-wrap">
                   <table className="scorecard">
@@ -130,7 +163,12 @@ export default function App() {
 
             <section aria-label="Ball by ball" className="card feed-card" id="feed">
               <h2>Ball by ball</h2>
-              {recent.length === 0 && status !== 'error' && <p>No balls yet. The next one is coming up.</p>}
+              {recent.length === 0 && status !== 'error' && (
+                <p className="empty-state">
+                  <CricketBall className="mark-ball" />
+                  <span>No balls yet. The next one is coming up.</span>
+                </p>
+              )}
               <ol className="feed">
                 {recent.slice(0, 40).map((b) => (
                   <li key={b.seq}>

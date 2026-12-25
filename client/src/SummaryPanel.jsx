@@ -18,7 +18,7 @@ export default function SummaryPanel() {
   if (!items || items.length === 0) return null;   // nothing until an innings has finished
 
   return (
-    <section aria-label="Innings summaries" className="card" id="summary">
+    <section aria-label="Innings summaries" className="card pitch-panel" id="summary">
       <h2>Innings summary</h2>
       {items.map((s) => (
         <div key={`${s.game}-${s.innings}`} className="summary-block">
