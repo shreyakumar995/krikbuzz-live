@@ -75,9 +75,9 @@ html, body {
 }
 
 .topbar-inner {
-  max-width: 1120px;
+  max-width: 1240px;
   margin: 0 auto;
-  padding: 8px 16px;
+  padding: 8px 20px;
   display: flex;
   align-items: center;
   gap: 12px 16px;
@@ -121,21 +121,68 @@ html, body {
   border-radius: 0;
 }
 
-.app { max-width: 1120px; margin: 0 auto; padding: 12px 16px 40px; }
+.app {
+  position: relative;
+  z-index: 1;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 16px 20px 48px;
+}
 
-.layout {
+.band {
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(280px, 0.9fr);
-  gap: 12px;
+  gap: 14px;
+  margin: 0 0 6px;
+}
+
+.app .band > *,
+.app .hero-side > * { min-width: 0; margin: 0; }
+
+.band-hero {
+  grid-template-columns: minmax(0, 1.65fr) minmax(300px, 1fr);
   align-items: start;
 }
 
-.col-main, .col-side { min-width: 0; }
+.hero-side {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.band-two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+}
+
+.band-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 22px 0 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--status-live-text);
+}
+
+.band-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(54, 166, 107, 0.45), rgba(54, 166, 107, 0.04));
+}
 
 .card { scroll-margin-top: 64px; }
 
+@media (max-width: 1024px) {
+  .band-hero { grid-template-columns: minmax(0, 1.3fr) minmax(280px, 1fr); }
+}
+
 @media (max-width: 860px) {
-  .layout { grid-template-columns: 1fr; }
+  .band-hero,
+  .band-two { grid-template-columns: 1fr; }
   .nav { margin-left: 0; width: 100%; }
   .topbar-inner { padding: 8px 12px; }
   .app { padding: 10px 12px 32px; }
@@ -916,12 +963,48 @@ li { margin: 4px 0; }
 /* Premium stadium layer */
 
 .shell {
-  background:
-    radial-gradient(ellipse 60% 30% at 18% -6%, rgba(229, 185, 79, 0.07), transparent 60%),
-    radial-gradient(ellipse 60% 30% at 82% -6%, rgba(229, 185, 79, 0.07), transparent 60%),
-    radial-gradient(ellipse 80% 36% at 50% -8%, rgba(33, 140, 82, 0.16), transparent 58%),
-    var(--app-bg);
+  position: relative;
+  isolation: isolate;
+  background: #0F1110;
 }
+
+.shell::before,
+.shell::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.shell::before {
+  background:
+    radial-gradient(ellipse 38% 34% at 6% -4%, rgba(229, 185, 79, 0.13), transparent 70%),
+    radial-gradient(ellipse 38% 34% at 94% -4%, rgba(229, 185, 79, 0.13), transparent 70%),
+    radial-gradient(ellipse 70% 40% at 50% 0%, rgba(33, 140, 82, 0.16), transparent 70%),
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.05) 1.2px, transparent 1.6px) 0 0 / 14px 10px,
+    repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 22px);
+  -webkit-mask-image: linear-gradient(180deg, #000 0, #000 22%, rgba(0, 0, 0, 0.25) 46%, transparent 62%);
+  mask-image: linear-gradient(180deg, #000 0, #000 22%, rgba(0, 0, 0, 0.25) 46%, transparent 62%);
+  animation: flood-shimmer 8s ease-in-out infinite;
+}
+
+.shell::after {
+  background:
+    radial-gradient(ellipse 90% 70% at 50% 110%, rgba(33, 140, 82, 0.14), transparent 70%),
+    repeating-linear-gradient(90deg, rgba(54, 166, 107, 0.035) 0 60px, transparent 60px 120px),
+    radial-gradient(ellipse 120% 100% at 50% 40%, transparent 55%, rgba(0, 0, 0, 0.55) 100%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 45%);
+  mask-image: linear-gradient(180deg, transparent 0, #000 45%);
+}
+
+.band > .card,
+.hero-side > .card,
+.hero-side > .match-strip > .match-card {
+  background-color: rgba(19, 19, 19, 0.92);
+}
+
+.band-two > .card { border-color: #2A332D; }
 
 .topbar {
   background: linear-gradient(180deg, rgba(20, 28, 23, 0.97), rgba(17, 17, 17, 0.96));

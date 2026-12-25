@@ -85,33 +85,7 @@ export default function App() {
       </header>
 
       <main className="app">
-        <div className="layout">
-          <div className="col-main">
-            <div className="match-strip" aria-label="Live matches">
-              <article className="match-card">
-                <div className="match-card-top">
-                  <span className="match-name">Demo Match</span>
-                  {status === 'live' && <span className="live-tag">Live</span>}
-                </div>
-                <div className="match-card-teams">
-                  <span><TeamMark code="IND" /> India</span>
-                  <span className="vs">vs</span>
-                  <span>Australia <TeamMark code="AUS" /></span>
-                </div>
-                {current ? (
-                  <p className="match-card-score" key={`${current.innings}-${current.runs}-${current.wickets}-${current.overs}`}>
-                    {current.runs}/{current.wickets}
-                    <span> ({current.overs} ov)</span>
-                  </p>
-                ) : (
-                  <p className="match-card-score muted empty-inline">
-                    <CricketBall className="mark-ball" />
-                    Score pending
-                  </p>
-                )}
-              </article>
-            </div>
-
+        <div className="band band-hero">
             <section aria-label="Scoreboard" className="card match-detail pitch-panel" id="scoreboard">
               <StadiumNight className="stadium-scene" />
               <h2>Scoreboard</h2>
@@ -171,6 +145,44 @@ export default function App() {
               )}
             </section>
 
+          <div className="hero-side">
+            <div className="match-strip" aria-label="Live matches">
+              <article className="match-card">
+                <div className="match-card-top">
+                  <span className="match-name">Demo Match</span>
+                  {status === 'live' && <span className="live-tag">Live</span>}
+                </div>
+                <div className="match-card-teams">
+                  <span><TeamMark code="IND" /> India</span>
+                  <span className="vs">vs</span>
+                  <span>Australia <TeamMark code="AUS" /></span>
+                </div>
+                {current ? (
+                  <p className="match-card-score" key={`${current.innings}-${current.runs}-${current.wickets}-${current.overs}`}>
+                    {current.runs}/{current.wickets}
+                    <span> ({current.overs} ov)</span>
+                  </p>
+                ) : (
+                  <p className="match-card-score muted empty-inline">
+                    <CricketBall className="mark-ball" />
+                    Score pending
+                  </p>
+                )}
+              </article>
+            </div>
+            <AuthPanel auth={auth} />
+            <PredictPanel auth={auth} balls={balls} />
+          </div>
+        </div>
+
+        <p className="band-label">Match tools</p>
+        <div className="band band-two">
+          <AskPanel />
+          <Leaderboard me={auth.user} />
+        </div>
+
+        <p className="band-label">Ball by ball</p>
+        <div className="band">
             <section aria-label="Ball by ball" className="card feed-card" id="feed">
               <h2>Ball by ball</h2>
               {recent.length === 0 && status !== 'error' && (
@@ -193,16 +205,12 @@ export default function App() {
                 ))}
               </ol>
             </section>
-          </div>
+        </div>
 
-          <aside className="col-side">
-            <AuthPanel auth={auth} />
-            <PredictPanel auth={auth} balls={balls} />
-            <AskPanel />
-            <ChatPanel auth={auth} chat={chat} />
-            <Leaderboard me={auth.user} />
-            <SummaryPanel />
-          </aside>
+        <p className="band-label">Fan zone and insights</p>
+        <div className="band band-two">
+          <ChatPanel auth={auth} chat={chat} />
+          <SummaryPanel />
         </div>
       </main>
     </div>
