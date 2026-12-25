@@ -7,7 +7,7 @@ import Leaderboard from './Leaderboard';
 import AskPanel from './AskPanel';
 import ChatPanel from './ChatPanel';
 import SummaryPanel from './SummaryPanel';
-import { CricketBall, EmptyPitch, StadiumSilhouette, TeamMark } from './CricketMarks';
+import { CricketBall, EmptyPitch, PitchLane, StadiumNight, TeamMark } from './CricketMarks';
 import './index.css';
 
 const STATUS = {
@@ -34,6 +34,16 @@ function ballLabel(b) {
   return String(b.runs);
 }
 
+function ballEvent(b) {
+  if (!b) return '0';
+  if (b.is_wicket) return 'w';
+  if (b.runs === 6) return '6';
+  if (b.runs === 4) return '4';
+  if (b.runs === 2) return '2';
+  if (b.runs === 1) return '1';
+  return '0';
+}
+
 export default function App() {
   const auth = useAuth();
   const { balls, status, scoreboard,sbError,chat, commentaryFor, retry } = useMatchFeed('demo');
@@ -53,7 +63,6 @@ export default function App() {
     <div className="shell">
       <a href="#predict" className="skip">Skip to predictions</a>
       <header className="topbar">
-        <StadiumSilhouette className="stadium-skyline" />
         <div className="topbar-inner">
           <h1>Krikbuzz Live</h1>
           <p className={`status ${status}`} role="status" aria-live="polite">
@@ -104,7 +113,7 @@ export default function App() {
             </div>
 
             <section aria-label="Scoreboard" className="card match-detail pitch-panel" id="scoreboard">
-              <StadiumSilhouette className="stadium-board-art" />
+              <StadiumNight className="stadium-scene" />
               <h2>Scoreboard</h2>
               <p className="match-detail-kicker">Demo Match</p>
               <div className="match-detail-head">
@@ -133,6 +142,7 @@ export default function App() {
                     {current.runs}<span>/{current.wickets}</span>
                   </p>
                   <p className="stadium-meta">{current.overs} ov · RR {current.runRate}</p>
+                  {recent[0] && <PitchLane key={recent[0].seq} event={ballEvent(recent[0])} />}
                 </div>
               )}
               {innings.length > 0 && (
@@ -170,8 +180,8 @@ export default function App() {
                 </p>
               )}
               <ol className="feed">
-                {recent.slice(0, 40).map((b) => (
-                  <li key={b.seq}>
+                {recent.slice(0, 40).map((b, i) => (
+                  <li key={b.seq} className={i === 0 ? `fresh evt-${ballEvent(b)}` : ''}>
                     <span className={`ball r${b.is_wicket ? 'w' : b.runs}`} aria-label={`${b.runs} runs${b.is_wicket ? ', wicket' : ''}${b.extra_type ? ', ' + b.extra_type : ''}`}>
                       {ballLabel(b)}
                     </span>

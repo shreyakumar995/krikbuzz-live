@@ -23,8 +23,13 @@
   --status-live-text: #65C58B;
   --status-four: #3984F0;
   --status-four-bg: #172C4A;
-  --status-six: #8965E8;
-  --status-six-bg: #302044;
+  --status-six: #E5B94F;
+  --status-six-bg: #3A3018;
+  --status-single: #36A66B;
+  --status-double: #7EB6F6;
+  --stadium-green: #218C52;
+  --pitch-green: #285D3B;
+  --gold: #E5B94F;
   --status-wicket: #E34D58;
   --status-wicket-bg: #401D21;
   --status-ball: #292929;
@@ -54,27 +59,19 @@ html, body {
   font-family: var(--font-sans);
 }
 
-.shell { min-height: 100vh; background: var(--app-bg); }
+.shell {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 80% 36% at 50% -8%, rgba(33, 140, 82, 0.16), transparent 58%),
+    var(--app-bg);
+}
 
 .topbar {
   position: sticky;
   top: 0;
   z-index: 5;
-  background: var(--app-bg);
-  border-bottom: 1px solid var(--border-secondary);
-  overflow: hidden;
-}
-
-.stadium-skyline {
-  position: absolute;
-  left: 50%;
-  bottom: 0;
-  width: min(1120px, 100%);
-  height: 36px;
-  transform: translateX(-50%);
-  color: #3A3A3A;
-  opacity: 0.85;
-  pointer-events: none;
+  background: rgba(17, 17, 17, 0.96);
+  border-bottom: 1px solid #24352C;
 }
 
 .topbar-inner {
@@ -118,8 +115,8 @@ html, body {
 .nav a:hover { color: var(--text-primary); background: var(--surface-secondary); }
 
 .nav a.active {
-  color: var(--text-primary);
-  background: transparent;
+  color: var(--status-live-text);
+  background: rgba(33, 140, 82, 0.12);
   box-shadow: inset 0 -2px 0 var(--status-live);
   border-radius: 0;
 }
@@ -142,6 +139,7 @@ html, body {
   .nav { margin-left: 0; width: 100%; }
   .topbar-inner { padding: 8px 12px; }
   .app { padding: 10px 12px 32px; }
+  .card { scroll-margin-top: 96px; }
 }
 
 h1 {
@@ -219,8 +217,8 @@ button {
 }
 
 button:hover:not(:disabled) {
-  background: var(--surface-secondary);
-  border-color: var(--border-primary);
+  background: rgba(33, 140, 82, 0.14);
+  border-color: var(--stadium-green);
 }
 
 button:focus-visible,
@@ -244,14 +242,18 @@ summary:focus-visible,
   flex: none;
   min-width: 220px;
   width: 100%;
-  background: var(--surface-primary);
-  border: 1px solid var(--border-primary);
+  background:
+    linear-gradient(180deg, rgba(33, 140, 82, 0.12), transparent 46%),
+    var(--surface-primary);
+  border: 1px solid #2C4034;
   border-radius: var(--radius-medium);
   padding: 8px 10px;
-  transition: border-color 160ms ease;
+  transition: border-color 160ms ease, transform 160ms ease;
 }
 
-.match-card:hover { border-color: #4A4A4A; }
+.match-card:hover {
+  border-color: var(--stadium-green);
+}
 
 .match-card-top {
   display: flex;
@@ -382,12 +384,12 @@ summary:focus-visible,
   color: var(--status-ball-text);
 }
 
-.ball.r0 { background: #222222; color: var(--text-muted); }
-.ball.r1,
-.ball.r2,
+.ball.r0 { background: #2A2A2A; color: #E8E8E8; }
+.ball.r1 { background: var(--status-single); color: #fff; }
+.ball.r2 { background: var(--status-double); color: #102033; }
 .ball.r3 { background: #3A3A3A; color: var(--text-secondary); }
 .ball.r4 { background: var(--status-four); color: #fff; }
-.ball.r6 { background: var(--status-six); color: #fff; }
+.ball.r6 { background: var(--status-six); color: #1A1406; }
 .ball.rw { background: var(--status-wicket); color: #fff; }
 .ball { transition: transform 160ms ease, filter 160ms ease; }
 .feed li:hover .ball { filter: brightness(1.08); }
@@ -460,9 +462,9 @@ button.link:hover:not(:disabled) {
 }
 
 button.chosen {
-  background: var(--surface-secondary);
+  background: rgba(33, 140, 82, 0.2);
   color: var(--text-primary);
-  border-color: var(--text-secondary);
+  border-color: var(--stadium-green);
 }
 
 button:disabled {
@@ -639,6 +641,7 @@ li { margin: 4px 0; }
 .table-wrap {
   overflow-x: auto;
   max-width: 100%;
+  background: #131313;
 }
 
 .scorecard {
@@ -685,23 +688,25 @@ li { margin: 4px 0; }
 .pitch-panel {
   position: relative;
   overflow: hidden;
+  background:
+    repeating-linear-gradient(90deg, rgba(33, 140, 82, 0.05) 0 14px, transparent 14px 28px),
+    linear-gradient(180deg, rgba(22, 53, 36, 0.62), rgba(19, 19, 19, 0.18) 46%, #131313 74%),
+    #131313;
+  border-color: #2C4034;
 }
 
-.pitch-panel > *:not(.stadium-board-art) { position: relative; z-index: 1; }
+.pitch-panel > *:not(.stadium-scene) { position: relative; z-index: 1; }
 
-.pitch-panel::before {
-  content: '';
+.stadium-scene {
   position: absolute;
-  inset: 0;
+  left: 0;
+  right: 0;
+  top: 0;
+  width: 100%;
+  height: 128px;
+  opacity: 0.72;
   pointer-events: none;
-  opacity: 0.08;
-  background:
-    linear-gradient(90deg, transparent 47%, #C8B89A 47%, #C8B89A 53%, transparent 53%),
-    repeating-linear-gradient(
-      0deg,
-      transparent 0 16px,
-      rgba(200, 184, 154, 0.45) 16px 17px
-    );
+  z-index: 0;
 }
 
 .match-detail::after {
@@ -710,23 +715,13 @@ li { margin: 4px 0; }
   top: 0;
   left: 0;
   right: 0;
-  height: 56px;
-  pointer-events: none;
-  background:
-    radial-gradient(90px 30px at 10% 0, rgba(242, 242, 242, 0.06), transparent 70%),
-    radial-gradient(90px 30px at 90% 0, rgba(242, 242, 242, 0.06), transparent 70%);
-}
-
-.stadium-board-art {
-  position: absolute;
-  right: 8px;
-  bottom: 0;
-  width: 180px;
-  height: 28px;
-  color: #2C2C2C;
-  opacity: 0.7;
+  height: 92px;
   pointer-events: none;
   z-index: 0;
+  background:
+    radial-gradient(170px 54px at 6% 0, rgba(246, 241, 216, 0.34), transparent 72%),
+    radial-gradient(170px 54px at 94% 0, rgba(246, 241, 216, 0.34), transparent 72%);
+  animation: flood-shimmer 6s ease-in-out infinite;
 }
 
 .stadium-board {
@@ -734,9 +729,72 @@ li { margin: 4px 0; }
   z-index: 1;
   margin: 0 0 10px;
   padding: 8px 0 10px;
-  border-top: 1px solid #1F3A2C;
+  border-top: 2px solid var(--stadium-green);
   border-bottom: 1px solid var(--border-secondary);
 }
+
+.pitch-lane {
+  position: relative;
+  height: 48px;
+  margin-top: 8px;
+  pointer-events: none;
+  overflow: hidden;
+  background: #1B4330;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px rgba(54, 166, 107, 0.28);
+}
+
+.pitch-lane svg { display: block; width: 100%; height: 48px; }
+
+.bowl-ball,
+.bowl-trail {
+  position: absolute;
+  top: 17px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+}
+
+.bowl-ball {
+  left: 10px;
+  background: #C43B3B;
+  box-shadow: inset -1px -1px 0 rgba(0, 0, 0, 0.28), 0 0 0 1px rgba(255, 255, 255, 0.28), 0 0 8px rgba(227, 77, 88, 0.35);
+  animation: bowl-run 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.bowl-ball::after {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 1px;
+  width: 1px;
+  height: 12px;
+  background: rgba(255, 255, 255, 0.78);
+}
+
+.bowl-trail {
+  left: 10px;
+  width: 18px;
+  background: linear-gradient(90deg, transparent, rgba(196, 59, 59, 0.45));
+  animation: bowl-run 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.pitch-lane.evt-1 .bowl-ball { background: var(--status-single); }
+.pitch-lane.evt-2 .bowl-ball { background: var(--status-double); }
+.pitch-lane.evt-4 .bowl-ball { background: var(--status-four); animation-name: bowl-four; }
+.pitch-lane.evt-6 .bowl-ball { background: var(--gold); animation-name: bowl-six; }
+.pitch-lane.evt-w .bowl-ball { background: var(--status-wicket); animation-name: bowl-wicket; }
+.pitch-lane.evt-0 .bowl-ball { background: #D0D0D0; }
+
+.feed li.fresh {
+  animation: row-in 280ms ease both;
+  background: rgba(33, 140, 82, 0.08);
+}
+
+.feed li.fresh .ball { animation: ball-pop 320ms ease both; }
+.feed li.fresh.evt-4 .ball { animation: ball-four 420ms ease both; }
+.feed li.fresh.evt-6 .ball { animation: ball-six 480ms ease both; }
+.feed li.fresh.evt-w .ball { animation: ball-wicket 360ms ease both; }
 
 .stadium-kicker {
   margin: 0;
@@ -792,8 +850,62 @@ li { margin: 4px 0; }
 }
 
 @keyframes score-in {
-  from { opacity: 0.4; }
-  to { opacity: 1; }
+  from { opacity: 0.4; transform: translateY(2px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes flood-shimmer {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 1; }
+}
+
+@keyframes bowl-run {
+  from { left: 8px; opacity: 0.35; }
+  to { left: calc(100% - 24px); opacity: 1; }
+}
+
+@keyframes bowl-four {
+  from { left: 8px; }
+  to { left: calc(100% - 22px); }
+}
+
+@keyframes bowl-six {
+  0% { left: 8px; top: 17px; }
+  100% { left: calc(100% - 26px); top: 5px; }
+}
+
+@keyframes bowl-wicket {
+  0% { left: 8px; transform: scale(1); }
+  70% { left: calc(100% - 40px); transform: scale(1); }
+  100% { left: calc(100% - 24px); transform: scale(1.15); }
+}
+
+@keyframes row-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes ball-pop {
+  from { transform: scale(0.7); }
+  to { transform: scale(1); }
+}
+
+@keyframes ball-four {
+  0% { transform: translateX(0) scale(0.8); }
+  60% { transform: translateX(8px) scale(1.08); }
+  100% { transform: translateX(0) scale(1); }
+}
+
+@keyframes ball-six {
+  0% { transform: translateY(6px) scale(0.8); }
+  55% { transform: translateY(-7px) scale(1.08); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+@keyframes ball-wicket {
+  0% { transform: scale(0.7); }
+  40% { transform: scale(1.16); }
+  100% { transform: scale(1); }
 }
 
 @media (max-width: 860px) {
