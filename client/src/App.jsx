@@ -39,6 +39,7 @@ function ballEvent(b) {
   if (b.is_wicket) return 'w';
   if (b.runs === 6) return '6';
   if (b.runs === 4) return '4';
+  if (b.runs === 3) return '3';
   if (b.runs === 2) return '2';
   if (b.runs === 1) return '1';
   return '0';
