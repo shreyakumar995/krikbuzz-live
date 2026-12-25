@@ -28,7 +28,7 @@ export default function ChatPanel({ auth, chat }) {
   }
 
   return (
-    <section aria-label="Fan chat" className="card">
+    <section aria-label="Fan chat" className="card" id="chat">
       <h2>Fan chat</h2>
       <div ref={listRef} className="chatlist" role="log" aria-live="polite" aria-label="Chat messages" tabIndex={0}>
         {chat.length === 0 && <p>No messages yet. Say something!</p>}
@@ -39,7 +39,7 @@ export default function ChatPanel({ auth, chat }) {
         ))}
       </div>
       {auth.user ? (
-        <form onSubmit={send} className="row">
+        <form onSubmit={send} className="row chat-row">
           <label className="grow">
             <span className="sr">Message</span>
             <input value={text} onChange={(e) => setText(e.target.value)} maxLength={280}

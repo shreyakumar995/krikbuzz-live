@@ -10,11 +10,15 @@ class ErrorBoundary extends Component {
   render() {
     if (!this.state.failed) return this.props.children;
     return (
-      <main className="app">
-        <h1>Krikbuzz Live</h1>
-        <p role="alert">Something went wrong. Please refresh the page.</p>
-        <button onClick={() => location.reload()}>Refresh</button>
-      </main>
+      <div className="shell">
+        <main className="app">
+          <section className="card">
+            <h1>Krikbuzz Live</h1>
+            <p role="alert">Something went wrong. Please refresh the page.</p>
+            <button onClick={() => location.reload()}>Refresh</button>
+          </section>
+        </main>
+      </div>
     );
   }
 }

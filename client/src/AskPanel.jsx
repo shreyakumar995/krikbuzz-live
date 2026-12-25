@@ -21,9 +21,9 @@ export default function AskPanel() {
   }
 
   return (
-    <section aria-label="Ask the match" className="card">
+    <section aria-label="Ask the match" className="card" id="ask">
       <h2>Ask the match</h2>
-      <form onSubmit={(e) => { e.preventDefault(); ask(); }} className="row">
+      <form onSubmit={(e) => { e.preventDefault(); ask(); }} className="row ask-row">
         <label className="grow">
           <span className="sr">Your question</span>
           <input value={q} onChange={(e) => setQ(e.target.value)} maxLength={300}

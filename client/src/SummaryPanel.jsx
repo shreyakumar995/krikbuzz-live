@@ -18,12 +18,12 @@ export default function SummaryPanel() {
   if (!items || items.length === 0) return null;   // nothing until an innings has finished
 
   return (
-    <section aria-label="Innings summaries" className="card">
+    <section aria-label="Innings summaries" className="card" id="summary">
       <h2>Innings summary</h2>
       {items.map((s) => (
-        <div key={`${s.game}-${s.innings}`}>
+        <div key={`${s.game}-${s.innings}`} className="summary-block">
           <h3>Innings {s.innings}</h3>
-          <ul>{s.highlights.map((h, i) => <li key={i}>{h}</li>)}</ul>
+          <ul className="summary-list">{s.highlights.map((h, i) => <li key={i}>{h}</li>)}</ul>
         </div>
       ))}
     </section>

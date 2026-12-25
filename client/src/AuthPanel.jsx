@@ -7,7 +7,7 @@ export default function AuthPanel({ auth }) {
 
   if (auth.user) {
     return (
-      <section aria-label="Account" className="card row">
+      <section aria-label="Account" className="card row account-row" id="account">
         <span>Signed in as <strong>{auth.user.name}</strong></span>
         <button onClick={auth.logout}>Log out</button>
       </section>
@@ -24,7 +24,7 @@ export default function AuthPanel({ auth }) {
   }
 
   return (
-    <section aria-label="Sign in" className="card">
+    <section aria-label="Sign in" className="card" id="account">
       <h2>{mode === 'login' ? 'Log in' : 'Create account'} to predict and chat</h2>
       <form onSubmit={onSubmit}>
         {mode === 'signup' && (
