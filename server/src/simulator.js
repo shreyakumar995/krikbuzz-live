@@ -72,6 +72,8 @@ async function startNewGame(matchId, st) {
   Object.assign(st, freshState(st.seq, st.game));   // seq is NOT reset
   await pool.query('DELETE FROM balls WHERE match_id=$1 AND game <= $2',
     [matchId, st.game - KEEP_GAMES]);
+  await pool.query('DELETE FROM innings_summaries WHERE match_id=$1 AND game <= $2',
+    [matchId, st.game - KEEP_GAMES]);
 }
 
 async function bowlOne(matchId, st) {
@@ -107,11 +109,15 @@ async function bowlOne(matchId, st) {
   st.seq = ball.seq;
   if (legal) { st.legalInOver += 1; st.legalInInnings += 1; }
   if (ball.is_wicket) st.wickets += 1;
-  const overDone = (legal && st.legalInOver >= 6) || st.wickets >= 10 || st.legalInInnings >= OVERS * 6;
+  const inningsDone = st.wickets >= 10 || st.legalInInnings >= OVERS * 6;
+  const overDone = (legal && st.legalInOver >= 6) || inningsDone;
   advance(st);
 
   // 3) then announce
   bus.emit('ball', res.rows[0]);
+  if (inningsDone) {
+    bus.emit('innings_complete', { matchId, game: ball.game, innings: ball.innings });
+  }
   if (overDone) {
     bus.emit('over_complete', { matchId, game: ball.game, innings: ball.innings, over: ball.over });
   }

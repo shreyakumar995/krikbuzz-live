@@ -74,6 +74,14 @@ async function init() {
       text TEXT NOT NULL,
       created_at TIMESTAMPTZ DEFAULT now()
     );
+    CREATE TABLE IF NOT EXISTS innings_summaries (
+      match_id TEXT NOT NULL REFERENCES matches(id),
+      game INTEGER NOT NULL,
+      innings INTEGER NOT NULL,
+      highlights JSONB NOT NULL,
+      created_at TIMESTAMPTZ DEFAULT now(),
+      PRIMARY KEY (match_id, game, innings)
+    );
   `);
   await pool.query(
     `CREATE UNIQUE INDEX IF NOT EXISTS predictions_unique

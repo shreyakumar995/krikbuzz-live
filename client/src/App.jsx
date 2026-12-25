@@ -5,6 +5,7 @@ import PredictPanel from './PredictPanel';
 import Leaderboard from './Leaderboard';
 import AskPanel from './AskPanel';
 import ChatPanel from './ChatPanel';
+import SummaryPanel from './SummaryPanel';
 import './index.css';
 
 const STATUS = {
@@ -80,6 +81,7 @@ export default function App() {
       <AskPanel />
       <ChatPanel auth={auth} chat={chat} />
       <Leaderboard me={auth.user} />
+      <SummaryPanel />
     </main>
   );
 }
