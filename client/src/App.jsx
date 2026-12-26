@@ -28,7 +28,7 @@ const NAV = [
   { id: 'chat', label: 'Chat' },
   { id: 'leaderboard', label: 'Table' },
   { id: 'summary', label: 'Summary' },
-  { id: 'offline', label: 'Offline' },
+  
 ];
 
 function ballLabel(b) {

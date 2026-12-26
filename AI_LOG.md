@@ -12,3 +12,14 @@
 |Day 5: (25 Dec) | Claude, Cursor |Claude suggested the error boundary and aria fixes | I ran Lighthouse and the keyboard-only test and fixed contrast issues.
 |Day 5: (25 Dec) | Claude, Cursor | Claude wrote the unit and contract tests and found the false-positive bug in the moderation squash check | I ran them locally and on the live link|
 | 6 (26 Dec) | Claude | Generated the AI innings summary (G2) with a number guard on the highlights, and the first draft of the PWA (manifest, service worker, offline banner, icon generator script) | Debugged why the summary card did not appear (traced the event chain from the simulator to the API to the UI), created the fan test account and checked the 403 and 200 admin-only behaviour on the live link, filled in the README login table |
+| 6 (26 Dec) | Claude | Generated the AI innings summary (G2) with a number guard, and the first PWA draft (manifest, service worker, offline banner, icon script) | Traced why the summary card did not appear (event chain from simulator to API to UI), created the test fan account and verified the 403 and 200 admin-only behaviour on the live link |
+| 7 (27 Dec) | Claude | Drafted wicket alerts, voice "Ask the match", four extra Ask intents (current batter, bowler, over, last wicket), and the final documents | Fixed the icon script module error, tested notifications and voice in Chrome, found and reported that "who is batting now" was refused, fixed the in-page navigation anchors, ran the final live-link checks, rehearsed the walkthrough answers |
+## What I wrote or reworked myself
+- Auth routes and role middleware, and the decision that the role never comes from the request body
+- The reconnect protocol (last `seq`, join room, replay, buffer, dedupe) and the client hook around it
+- Debugging of every error listed above
+
+## What AI generated that I reviewed and can explain
+- Prediction locking in one SQL statement plus a unique index
+- The intent-then-SQL design for "Ask the match", and the number guard on commentary and summaries
+- The service worker caching strategy
