@@ -55,7 +55,7 @@ export default function AskPanel() {
   }
 
   return (
-    <section aria-label="Ask the match" className="card">
+    <section id="ask" aria-label="Ask the match" className="card">
       <h2>Ask the match</h2>
       <form onSubmit={(e) => { e.preventDefault(); ask(); }} className="row">
         <label className="grow">

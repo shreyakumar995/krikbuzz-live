@@ -23,7 +23,7 @@ const STATUS = {
 const NAV = [
   { id: 'scoreboard', label: 'Score' },
   { id: 'info', label: 'Match' },
-  { id: 'ask', label: 'Ask' },
+  { id: 'ask', label: 'Ask match' },
   { id: 'feed', label: 'Balls' },
   { id: 'chat', label: 'Chat' },
   { id: 'leaderboard', label: 'Table' },
