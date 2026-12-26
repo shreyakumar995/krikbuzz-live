@@ -94,3 +94,4 @@ Service worker, network-first for scorecard data with a 4 s timeout, cache-first
 - "3 points for the next bucket" is read as either neighbouring bucket.
 - Overs are zero-indexed internally and shown one-indexed in the UI.
 - The Redis scale-out (G1) is not implemented.
+The simulator keeps one batter at the crease until a wicket (no non-striker or strike rotation).
