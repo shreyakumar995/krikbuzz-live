@@ -7,7 +7,7 @@ import Leaderboard from './Leaderboard';
 import AskPanel from './AskPanel';
 import ChatPanel from './ChatPanel';
 import SummaryPanel from './SummaryPanel';
-import { CricketBall, EmptyPitch, PitchLane, StadiumNight, TeamMark } from './CricketMarks';
+import { CricketBall, EmptyPitch, PitchLane, TeamMark } from './CricketMarks';
 import './index.css';
 
 const STATUS = {
@@ -65,7 +65,10 @@ export default function App() {
       <a href="#predict" className="skip">Skip to predictions</a>
       <header className="topbar">
         <div className="topbar-inner">
-          <h1>Krikbuzz Live</h1>
+          <div className="brand">
+            <h1>Krikbuzz Live</h1>
+            <p className="brand-sub">Live cricket match centre</p>
+          </div>
           <p className={`status ${status}`} role="status" aria-live="polite">
             <span className="dot" aria-hidden="true" /> {STATUS[status]}
             {status === 'error' && <button onClick={retry}>Retry</button>}
@@ -88,7 +91,6 @@ export default function App() {
       <main className="app">
         <div className="band band-hero">
             <section aria-label="Scoreboard" className="card match-detail pitch-panel" id="scoreboard">
-              <StadiumNight className="stadium-scene" />
               <h2>Scoreboard</h2>
               <p className="match-detail-kicker">Demo Match</p>
               <div className="match-detail-head">
@@ -102,7 +104,15 @@ export default function App() {
                 {status === 'live' && <span className="live-tag">Live</span>}
               </div>
 
-              {!scoreboard && !sbError && status !== 'error' && <p>Loading score…</p>}
+              {!scoreboard && !sbError && status !== 'error' && (
+                <div className="loading-state" aria-busy="true" aria-live="polite">
+                  <span className="sr">Loading score</span>
+                  <div>
+                    <span className="skeleton wide" />
+                    <span className="skeleton mid" />
+                  </div>
+                </div>
+              )}
               {sbError && !scoreboard && <p role="alert">Could not load the score. It will retry with the next ball.</p>}
               {scoreboard && innings.length === 0 && (
                 <p className="empty-state">
@@ -118,6 +128,11 @@ export default function App() {
                   </p>
                   <p className="stadium-meta">{current.overs} ov · RR {current.runRate}</p>
                   {recent[0] && <PitchLane key={recent[0].seq} event={ballEvent(recent[0])} />}
+                  {recent[0] && (
+                    <p className="last-ball">
+                      {commentaryFor(recent[0]) || `${recent[0].bowler} to ${recent[0].batter}`}
+                    </p>
+                  )}
                 </div>
               )}
               {innings.length > 0 && (
@@ -147,42 +162,16 @@ export default function App() {
             </section>
 
           <div className="hero-side">
-            <div className="match-strip" aria-label="Live matches">
-              <article className="match-card">
-                <div className="match-card-top">
-                  <span className="match-name">Demo Match</span>
-                  {status === 'live' && <span className="live-tag">Live</span>}
-                </div>
-                <div className="match-card-teams">
-                  <span><TeamMark code="IND" /> India</span>
-                  <span className="vs">vs</span>
-                  <span>Australia <TeamMark code="AUS" /></span>
-                </div>
-                {current ? (
-                  <p className="match-card-score" key={`${current.innings}-${current.runs}-${current.wickets}-${current.overs}`}>
-                    {current.runs}/{current.wickets}
-                    <span> ({current.overs} ov)</span>
-                  </p>
-                ) : (
-                  <p className="match-card-score muted empty-inline">
-                    <CricketBall className="mark-ball" />
-                    Score pending
-                  </p>
-                )}
-              </article>
-            </div>
             <AuthPanel auth={auth} />
             <PredictPanel auth={auth} balls={balls} />
           </div>
         </div>
 
-        <p className="band-label">Match tools</p>
         <div className="band band-two">
           <AskPanel />
           <Leaderboard me={auth.user} />
         </div>
 
-        <p className="band-label">Ball by ball</p>
         <div className="band">
             <section aria-label="Ball by ball" className="card feed-card" id="feed">
               <h2>Ball by ball</h2>
@@ -208,7 +197,6 @@ export default function App() {
             </section>
         </div>
 
-        <p className="band-label">Fan zone and insights</p>
         <div className="band band-two">
           <ChatPanel auth={auth} chat={chat} />
           <SummaryPanel />

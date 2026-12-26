@@ -24,12 +24,13 @@ export default function AskPanel() {
     <section aria-label="Ask the match" className="card" id="ask">
       <h2>Ask the match</h2>
       <form onSubmit={(e) => { e.preventDefault(); ask(); }} className="row ask-row">
-        <label className="grow">
-          <span className="sr">Your question</span>
-          <input value={q} onChange={(e) => setQ(e.target.value)} maxLength={300}
+        <label className="grow" htmlFor="ask-question">Your question
+          <input id="ask-question" name="question" value={q} onChange={(e) => setQ(e.target.value)} maxLength={300}
                  placeholder="e.g. Who is the top scorer?" />
         </label>
-        <button type="submit" disabled={busy || !q.trim()}>{busy ? 'Thinking…' : 'Ask'}</button>
+        <button type="submit" className="primary" disabled={busy || !q.trim()} aria-busy={busy}>
+          {busy ? 'Thinking…' : 'Ask'}
+        </button>
       </form>
       <div className="chips">
         {EXAMPLES.map((x) => <button key={x} type="button" className="chip" onClick={() => ask(x)}>{x}</button>)}

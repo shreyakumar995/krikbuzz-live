@@ -46,12 +46,13 @@ export default function ChatPanel({ auth, chat }) {
       </div>
       {auth.user ? (
         <form onSubmit={send} className="row chat-row">
-          <label className="grow">
-            <span className="sr">Message</span>
-            <input value={text} onChange={(e) => setText(e.target.value)} maxLength={280}
+          <label className="grow" htmlFor="chat-message">Message
+            <input id="chat-message" name="message" value={text} onChange={(e) => setText(e.target.value)} maxLength={280}
                    placeholder="Cheer for your team…" autoComplete="off" />
           </label>
-          <button type="submit" disabled={busy || !text.trim()}>Send</button>
+          <button type="submit" className="primary" disabled={busy || !text.trim()} aria-busy={busy}>
+            {busy ? 'Sending…' : 'Send'}
+          </button>
         </form>
       ) : (
         <p>Log in to join the chat.</p>

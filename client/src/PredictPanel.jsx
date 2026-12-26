@@ -57,7 +57,7 @@ export default function PredictPanel({ auth, balls }) {
       {auth.user && target && (
         <>
           <p className="predict-q">How many runs in over {target.over + 1}?</p>
-          <div className="row buckets" role="group" aria-label="Runs bucket">
+          <div className="buckets" role="group" aria-label="Runs bucket">
             {BUCKETS.map((b) => (
               <button key={b} disabled={busy || !!already}
                       aria-pressed={already?.bucket === b}

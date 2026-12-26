@@ -22,7 +22,15 @@ export default function Leaderboard({ me }) {
     <section aria-label="Leaderboard" className="card" id="leaderboard">
       <h2>Leaderboard</h2>
       {error && <p role="alert">Could not load the leaderboard. Retrying…</p>}
-      {!rows && !error && <p>Loading…</p>}
+      {!rows && !error && (
+        <div className="loading-state" aria-busy="true" aria-live="polite">
+          <span className="sr">Loading leaderboard</span>
+          <div>
+            <span className="skeleton wide" />
+            <span className="skeleton mid" />
+          </div>
+        </div>
+      )}
       {rows && rows.length === 0 && (
         <p className="empty-state">
           <CricketBat className="mark-bat" />
