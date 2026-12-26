@@ -80,6 +80,7 @@ flowchart LR
 | LLM classifies, code answers | Answers can never contain invented stats | Only the supported intents can be answered |
 | Moderation fails open if the LLM is down | Chat keeps working | Subtle abuse can pass during an LLM outage; the blocklist still applies |
 | Commentary is a separate message type | Balls are never delayed by the LLM | Commentary appears a moment after the ball |
+Service worker, network-first for scorecard data with a 4 s timeout, cache-first for hashed assets, and never caches POSTs or per-user routes. The trade-off is that offline data can be stale, so the UI says so.
 
 ## What breaks first at 100,000 fans
 1. **One Node process fanning out to 100k sockets.** Serialising once helps, but CPU and memory on one box become the limit. Fix: several instances behind a load balancer, with Redis pub/sub so each instance forwards balls to its own sockets (this is G1; it is not implemented here).

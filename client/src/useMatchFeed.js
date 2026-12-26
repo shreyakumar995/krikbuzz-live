@@ -95,8 +95,10 @@ export function useMatchFeed(matchId = 'demo') {
       const { balls: initial } = await r.json();
       setBalls(initial);
       lastSeq.current = initial.length ? initial[initial.length - 1].seq : 0;
-      const h = await fetch(`/api/matches/${matchId}/chat`);
-      if (h.ok) setChat((await h.json()).messages.map((x) => ({ ...x, type: 'chat' })));
+      try {
+        const h = await fetch(`/api/matches/${matchId}/chat`);
+        if (h.ok) setChat((await h.json()).messages.map((x) => ({ ...x, type: 'chat' })));
+      } catch { /* chat history is optional */ }
       loadScoreboard();
       connect();
     } catch {

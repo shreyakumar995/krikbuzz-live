@@ -62,7 +62,7 @@ node scripts/replay-check.js <since> wss://<host>        # reconnect replay: no 
 | M7 | Responsive UI, loading/empty/error states, keyboard and screen-reader basics | Done |
 | G1 | Redis pub/sub across 2 instances | Not done |
 | G2 | AI innings summary | Done |
-| Bonus | PWA offline scorecard, wicket notifications, voice ask | Not done |
+| Bonus | PWA offline scorecard, wicket notifications, voice ask | Done, it caches only public read-only data |
 
 ## Assumptions
 - "3 points for the next bucket" means a neighbouring bucket (0-5 and 6-10, or 6-10 and 11+).
