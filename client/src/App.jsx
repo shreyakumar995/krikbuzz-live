@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useMatchFeed } from './useMatchFeed';
+
 import { useAuth } from './useAuth';
 import AuthPanel from './AuthPanel';
 import PredictPanel from './PredictPanel';
@@ -7,7 +8,8 @@ import Leaderboard from './Leaderboard';
 import AskPanel from './AskPanel';
 import ChatPanel from './ChatPanel';
 import SummaryPanel from './SummaryPanel';
-import { useOnline } from './useOnline';  
+import { useOnline } from './useOnline'; 
+import { useWicketAlerts } from './useWicketAlerts';
 import { CricketBall, EmptyPitch, PitchLane, TeamMark } from './CricketMarks';
 import './index.css';
 
@@ -112,6 +114,7 @@ export default function App() {
   const auth = useAuth();
   const online = useOnline();
   const { balls, status, scoreboard, sbError, chat, commentaryFor, retry } = useMatchFeed('demo');
+  const wicket = useWicketAlerts(balls);
   const innings = scoreboard?.innings ?? [];
   const game = scoreboard?.game ?? null;
   const current = innings.length ? innings[innings.length - 1] : null;
@@ -185,7 +188,16 @@ export default function App() {
         <section aria-label="Scoreboard" className="scoreboard" id="scoreboard">
           <div className="scoreboard-top">
             <h2>Demo Match</h2>
-            {status === 'live' && <span className="live-tag">Live</span>}
+            <div className="scoreboard-actions">
+              {wicket.supported && (
+                <button type="button" className="alert-toggle" onClick={wicket.toggle}
+                        aria-pressed={wicket.enabled} disabled={wicket.denied}>
+                  {wicket.denied ? 'Alerts blocked in browser settings'
+                    : wicket.enabled ? 'Wicket alerts: on' : 'Turn on wicket alerts'}
+                </button>
+              )}
+              {status === 'live' && <span className="live-tag">Live</span>}
+            </div>
           </div>
 
           {!scoreboard && !sbError && status !== 'error' && (

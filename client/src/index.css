@@ -552,6 +552,20 @@ tr.me td { color: var(--text); font-weight: 700; }
   font-size: 22px;
 }
 
+.scoreboard-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.alert-toggle {
+  min-height: 36px;
+  padding: 0 10px;
+  font-size: 13px;
+}
+
 .live-tag {
   display: inline-flex;
   align-items: center;
