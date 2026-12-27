@@ -14,6 +14,7 @@ const { router: chatRouter } = require('./chat');
 const { router: askRouter } = require('./ask');
 const { router: summaryRouter } = require('./summary');
 const app = express();
+app.set('trust proxy', 1);   // behind Render's proxy: use the real client IP
 app.use(cors());
 app.use(express.json());
 

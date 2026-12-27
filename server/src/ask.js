@@ -13,7 +13,7 @@ const hits = new Map();
 function allowed(key) {
   const now = Date.now();
   const arr = (hits.get(key) || []).filter((t) => now - t < 60000);
-  if (arr.length >= 20) { hits.set(key, arr); return false; }
+  if (arr.length >= 40) { hits.set(key, arr); return false; }
   arr.push(now); hits.set(key, arr); return true;
 }
 setInterval(() => hits.clear(), 10 * 60000).unref();
