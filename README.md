@@ -11,7 +11,7 @@ A real-time cricket match centre: live scoreboard, ball-by-ball feed with AI com
 
 | Role | Email | Password |
 |------|-------|----------|
-| Fan | <fan email> | <fan password> |
+| Fan | fan@krikbuzz.test | FanDemo2026 |
 | Admin | <admin email> | <admin password> |
 
 These are throwaway demo accounts, and you can also sign up as a new fan. The only difference in behaviour: `POST /api/matches/:id/simulate` returns 403 for a fan and 200 for the admin.
